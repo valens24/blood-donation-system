@@ -10,7 +10,7 @@ pipeline {
 
         stage('Verify Application') {
             steps {
-                sh 'curl -f http://host.docker.internal:5000/api/health'
+                sh 'curl -f http://172.17.0.1:5000/api/health'
             }
         }
 
