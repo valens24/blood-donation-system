@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Dashboard | Blood Donation System</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="dashboard.html" class="brand">
+            <span class="brand-icon">+</span>
+            <span>BloodConnect</span>
+        </a>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <a href="#overview" class="menu-link active">▦ Overview</a>
+        <a href="#donors" class="menu-link">♥ Donors</a>
+        <a href="#requests" class="menu-link">✚ Blood Requests</a>
+
+        <div class="sidebar-bottom">
+            <a href="/" class="menu-link">← Public Homepage</a>
+            <p>Blood Donation System<br>Management Panel</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Management Dashboard</h1>
+                <p>Monitor donors and manage blood requests.</p>
+            </div>
+            <span class="admin-label">Administrator</span>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+            <div class="section-title">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Summary of the blood donation system.</p>
+                </div>
+                <button class="refresh-btn" id="refreshBtn">Refresh Data</button>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Donors</span>
+                    <h2 id="totalDonors">0</h2>
+                    <small>Registered donors</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Requests</span>
+                    <h2 id="totalRequests">0</h2>
+                    <small>Blood requests received</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending Requests</span>
+                    <h2 id="pendingRequests">0</h2>
+                    <small>Awaiting fulfillment</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Fulfilled Requests</span>
+                    <h2 id="fulfilledRequests">0</h2>
+                    <small>Marked as fulfilled</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DONOR MANAGEMENT -->
+        <section id="donors" class="dashboard-section">
+            <div class="section-title">
+                <div>
+                    <h2>Registered Donors</h2>
+                    <p>View and manage registered blood donors.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    id="donorSearch"
+                    placeholder="Search donor name, phone or location..."
+                >
+
+                <select id="bloodFilter">
+                    <option value="">All Blood Groups</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Donor</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Blood Group</th>
+                            <th>Location</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donorTable">
+                        <tr>
+                            <td colspan="6">Loading donors...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BLOOD REQUEST MANAGEMENT -->
+        <section id="requests" class="dashboard-section">
+            <div class="section-title">
+                <div>
+                    <h2>Blood Requests</h2>
+                    <p>Submit and manage blood donation requests.</p>
+                </div>
+            </div>
+
+            <form id="requestForm" class="request-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hospital">Hospital</label>
+                        <input type="text" id="hospital" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestBloodGroup">Blood Group</label>
+                        <select id="requestBloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="units">Units Required</label>
+                        <input type="number" id="units" min="1" max="20" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact">Contact Number</label>
+                        <input type="tel" id="contact" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requestLocation">Location</label>
+                        <input type="text" id="requestLocation" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urgency">Urgency</label>
+                        <select id="urgency">
+                            <option value="Normal">Normal</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="Emergency">Emergency</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn" id="requestSubmit">
+                    Submit Blood Request
+                </button>
+
+                <p id="requestMessage"></p>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Hospital</th>
+                            <th>Blood Group</th>
+                            <th>Units</th>
+                            <th>Urgency</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestTable">
+                        <tr>
+                            <td colspan="7">Loading requests...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Blood Donation System &copy; 2026
+        </footer>
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

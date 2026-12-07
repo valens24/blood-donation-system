@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-headless
+  namespace: blood-donation
+spec:
+  clusterIP: None
+  selector:
+    app: blood-donation-mongodb
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: 27017
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: blood-donation-mongo
+  namespace: blood-donation
+spec:
+  type: ClusterIP
+  selector:
+    app: blood-donation-mongodb
+  ports:
+    - name: mongodb
+      port: 27017
+      targetPort: 27017
